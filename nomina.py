@@ -38,3 +38,5 @@ print("Sueldo base:", sueldo_base)
 print("Horas extra", horas_extra)
 print("Bono:", bono)
 print("Anticipos:", anticipos)
+
+#ffh
