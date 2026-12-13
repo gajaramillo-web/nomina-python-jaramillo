@@ -2,33 +2,50 @@ print("SISTEMA DE NOMINA CLOUD 360")
 print("----------------------------")
 #Solicitud de datos del consultor
 nombre = input("Ingrese el nombre del consultor: ")
-cedula = input("Ingrese la cedula: ")
-#Validacion de cedula ECUATORIANA
-cedula_valida = False
-if len(cedula) == 10 and cedula.isdigit():
-    provincia = int(cedula[:2])
-    tercero = int(cedula[2])
-    if provincia >= 1 and provincia <= 24 and tercero < 6:
-        coeficiente = [2,1,2,1,2,1,2,1,2]
-        suma = 0
-        for i in range(9):
-            numero = int(cedula[i]) * coeficiente[i]
-            if numero >= 10:
-                numero = numero - 9
+#Validacion de cedula
+cedula_valida =  False
+while cedula_valida == False:
+    cedula = input("Ingrese la cedula: ")
+    if len(cedula) == 10 and cedula.isdigit():
+        provincia = int(cedula[:2])
+        tercero = int(cedula[2])
+        if provincia >= 1 and provincia <= 24 and tercero < 6:
+            coeficiente = [2,1,2,1,2,1,2,1,2]
+            suma = 0
+            for i in range(9):
+                numero = int(cedula[i]) * coeficiente[i]
+                if numero >= 10:
+                    numero = numero - 9
                 suma = suma + numero
-                verificador = (10 - suma % 10) % 10
-                if verificador == int(cedula[9]):
-                    cedula_valida = True
-if cedula_valida:
-    print("Cedula valida")
-else:
-    print("Cedula incorrecta")
+            verificador = (10 - suma % 10) % 10
+            if verificador == int(cedula[9]):
+                cedula_valida = True
+    if cedula_valida:
+        print("Cedula valida")
+    else:
+        print("Cedula incorrecta, ingrese nuevamente")
 cargo = input("Ingrese el cargo: ")
 #Datos para calcular sueldos de los consultores
 sueldo_base = float(input("Ingrese el sueldo: "))
+while sueldo_base < 0:
+    print("Error, el sueldo no puede ser negativo")
+    sueldo_base = float(input("Ingrese nuevamente el sueldo"))
 horas_extra = int(input("Ingrese numero de horas extra: "))
-bono = float(input("Ingrese el bono obtenido"))
+#Validacion de horas extra
+while horas_extra < 0 or horas_extra > 60:
+    print("Error: las horas extra deben estar entre 0 y 60")
+    horas_extra = int(input("Ingrese nuevamente las horas extra: "))
+bono = float(input("Ingrese el bono obtenido: "))
+while bono < 0:
+    print("Error, el bono no puede ser negativo")
+    bono = float(input("Ingrese nuevamente el bono: "))
 anticipos = float(input("Ingrese el valor de anticipo: "))
+while anticipos < 0:
+    print("Error, el anticipo no puede ser negativo")
+    anticipos = float(input("Ingrese nuevamente el anticipo: "))
+#Calculo de valores por hora y horas extra
+valor_hora = sueldo_base / 240
+total_horas_extra = horas_extra * valor_hora * 1.5
 #Muestra los datos que se ingreso
 print("DATOS DEL CONSULTOR")
 print("Nombre:", nombre)
@@ -38,5 +55,5 @@ print("Sueldo base:", sueldo_base)
 print("Horas extra", horas_extra)
 print("Bono:", bono)
 print("Anticipos:", anticipos)
-
-#ffh
+print("Valor por hora:", round(valor_hora, 2))
+print("Total horas extra:", round(total_horas_extra, 2))
