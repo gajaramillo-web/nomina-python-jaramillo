@@ -9,7 +9,7 @@ while cedula_valida == False:
     if len(cedula) == 10 and cedula.isdigit():
         provincia = int(cedula[:2])
         tercero = int(cedula[2])
-        if provincia >= 1 and provincia <= 24 and tercero < 6:
+        if ((provincia >= 1 and provincia <= 24) or provincia == 30) and tercero < 6:  #Acepta código de provincia 30 
             coeficiente = [2,1,2,1,2,1,2,1,2]
             suma = 0
             for i in range(9):
@@ -29,10 +29,10 @@ cargo = input("Ingrese el cargo: ")
 while True:
     try:
         sueldo_base = float(input("Ingrese el sueldo: "))
-        if sueldo_base >= 0:
+        if sueldo_base > 0:                                   # sueldo debe ser mayor a 0
             break
         else:
-            print("Error: el sueldo no puede ser negativo")
+            print("Error: el sueldo debe ser mayor a 0")
     except ValueError:
         print("Error: ingrese un valor numerico valido")
 #Validacion de horas extra
