@@ -46,6 +46,8 @@ while anticipos < 0:
 #Calculo de valores por hora y horas extra
 valor_hora = sueldo_base / 240
 total_horas_extra = horas_extra * valor_hora * 1.5
+total_ingresos = sueldo_base + total_horas_extra + bono
+aporte_iess = total_ingresos * 0.0945
 #Muestra los datos que se ingreso
 print("DATOS DEL CONSULTOR")
 print("Nombre:", nombre)
@@ -57,3 +59,5 @@ print("Bono:", bono)
 print("Anticipos:", anticipos)
 print("Valor por hora:", round(valor_hora, 2))
 print("Total horas extra:", round(total_horas_extra, 2))
+print("Total de ingresos:", round(total_ingresos, 2))
+print("Aporte al IESS:", round(aporte_iess, 2))
