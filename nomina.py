@@ -43,11 +43,13 @@ anticipos = float(input("Ingrese el valor de anticipo: "))
 while anticipos < 0:
     print("Error, el anticipo no puede ser negativo")
     anticipos = float(input("Ingrese nuevamente el anticipo: "))
-#Calculo de valores por hora y horas extra
+#Calculo de valores para sueldo
 valor_hora = sueldo_base / 240
 total_horas_extra = horas_extra * valor_hora * 1.5
 total_ingresos = sueldo_base + total_horas_extra + bono
 aporte_iess = total_ingresos * 0.0945
+total_descuentos = aporte_iess + anticipos
+sueldo_neto = total_ingresos - total_descuentos
 #Muestra los datos que se ingreso
 print("DATOS DEL CONSULTOR")
 print("Nombre:", nombre)
@@ -61,3 +63,5 @@ print("Valor por hora:", round(valor_hora, 2))
 print("Total horas extra:", round(total_horas_extra, 2))
 print("Total de ingresos:", round(total_ingresos, 2))
 print("Aporte al IESS:", round(aporte_iess, 2))
+print("Total descuentos;", round(total_descuentos, 2))
+print("Su sueldo neto es:", round(sueldo_neto, 2))
