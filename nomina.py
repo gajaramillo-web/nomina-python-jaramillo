@@ -50,6 +50,13 @@ total_ingresos = sueldo_base + total_horas_extra + bono
 aporte_iess = total_ingresos * 0.0945
 total_descuentos = aporte_iess + anticipos
 sueldo_neto = total_ingresos - total_descuentos
+#Clasificacion salarial
+if sueldo_neto < 500:
+    clasificacion = "Rango Bajo"
+elif sueldo_neto <= 1000:
+    clasificacion = "Rango Medio"
+else:
+    clasificacion = " Rango Alto"
 #Muestra los datos que se ingreso
 print("DATOS DEL CONSULTOR")
 print("Nombre:", nombre)
@@ -63,5 +70,6 @@ print("Valor por hora:", round(valor_hora, 2))
 print("Total horas extra:", round(total_horas_extra, 2))
 print("Total de ingresos:", round(total_ingresos, 2))
 print("Aporte al IESS:", round(aporte_iess, 2))
-print("Total descuentos;", round(total_descuentos, 2))
+print("Total descuentos:", round(total_descuentos, 2))
 print("Su sueldo neto es:", round(sueldo_neto, 2))
+print("Clasificacion salarial a la que pertenece:", clasificacion)
