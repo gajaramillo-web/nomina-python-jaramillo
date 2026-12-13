@@ -26,11 +26,16 @@ while cedula_valida == False:
         print("Cedula incorrecta, ingrese nuevamente")
 cargo = input("Ingrese el cargo: ")
 #Datos para calcular sueldos de los consultores
-sueldo_base = float(input("Ingrese el sueldo: "))
-while sueldo_base < 0:
-    print("Error, el sueldo no puede ser negativo")
-    sueldo_base = float(input("Ingrese nuevamente el sueldo"))
-horas_extra = int(input("Ingrese numero de horas extra: "))
+while True:
+    try:
+        sueldo_base = float(input("Ingrese el sueldo: "))
+        if sueldo_base >= 0:
+            break
+        else:
+            print("Error: el sueldo no puede ser negativo")
+    except ValueError:
+        print("Error: ingrese un valor numerico valido")
+horas_extra = int(input("Ingrese el numero de horas extra: "))
 #Validacion de horas extra
 while horas_extra < 0 or horas_extra > 60:
     print("Error: las horas extra deben estar entre 0 y 60")
