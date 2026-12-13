@@ -92,3 +92,4 @@ print("Aporte al IESS: {:.2f}".format(aporte_iess))
 print("Total descuentos: {:.2f}".format(total_descuentos))
 print("Su sueldo neto es: {:.2f}".format(sueldo_neto))
 print("Clasificacion salarial a la que pertenece:", clasificacion)
+#-----------------GRACIAS-----------------
