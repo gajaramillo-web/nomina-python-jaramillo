@@ -35,15 +35,25 @@ while True:
             print("Error: el sueldo no puede ser negativo")
     except ValueError:
         print("Error: ingrese un valor numerico valido")
-horas_extra = int(input("Ingrese el numero de horas extra: "))
 #Validacion de horas extra
-while horas_extra < 0 or horas_extra > 60:
-    print("Error: las horas extra deben estar entre 0 y 60")
-    horas_extra = int(input("Ingrese nuevamente las horas extra: "))
-bono = float(input("Ingrese el bono obtenido: "))
-while bono < 0:
-    print("Error, el bono no puede ser negativo")
-    bono = float(input("Ingrese nuevamente el bono: "))
+while True:
+    try:
+        horas_extra = int(input("Ingrese el numero de horas extra: "))
+        if horas_extra >= 0 and horas_extra <= 60:
+            break
+        else:
+            print("Error: las horas extra deben estar en 0 y 60")
+    except ValueError:
+        print("Error: ingrese un nuemro entero valido")
+while True:
+    try:
+        bono = float(input("INgrese el bono obtenido: "))
+        if bono >= 0:
+            break
+        else:
+            print("Error: el bono no puede ser negativo")
+    except ValueError:
+        print("Error: ingrese un valor numerico valido")
 anticipos = float(input("Ingrese el valor de anticipo: "))
 while anticipos < 0:
     print("Error, el anticipo no puede ser negativo")
