@@ -56,7 +56,9 @@ Programación I
 Colaboración de mejora:
 
 Darío Ibáñez: mejoré la validación para que el programa acepte únicamente respuestas S o N al preguntar si se desea realizar otro cálculo.
+
 Richard Campoverde: agregué una validación para que, si se ingresa una cédula incorrecta, el programa permita corregirla sin finalizar.
+
 Kevin Crespo: mejoré la validación de anticipos para que, cuando superen los ingresos, se pueda ingresar nuevamente el valor.
 
 Este proyecto contempla la participación de tres compañeros mediante GitHub, quienes realizarán aportes al código como parte de la actividad integradora.
